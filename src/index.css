@@ -1,1 +1,8 @@
 @import "tailwindcss";
+
+@theme {
+  --color-brand: #FDD0D1;
+  --color-brand-dark: #F7B5B7;
+  --font-sans: "Poppins", system-ui, sans-serif;
+  --font-display: "Playfair Display", serif;
+}
