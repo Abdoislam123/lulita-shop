@@ -13,7 +13,7 @@ type CartContextType = {
   isOpen: boolean;
   openCart: () => void;
   closeCart: () => void;
-  addItem: (item: Omit<CartItem, "qty">) => void;
+  addItem: (item: Omit<CartItem, "qty">, qty?: number) => void;
   removeItem: (id: string) => void;
   updateQty: (id: string, qty: number) => void;
   count: number;
@@ -26,18 +26,18 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);
   const [isOpen, setIsOpen] = useState(false);
 
-  const addItem: CartContextType["addItem"] = (item) => {
-    setItems((prev) => {
-      const existing = prev.find((i) => i.id === item.id);
-      if (existing) {
-        return prev.map((i) =>
-          i.id === item.id ? { ...i, qty: i.qty + 1 } : i
-        );
-      }
-      return [...prev, { ...item, qty: 1 }];
-    });
-    setIsOpen(true);
-  };
+  const addItem: CartContextType["addItem"] = (item, qty = 1) => {
+  setItems((prev) => {
+    const existing = prev.find((i) => i.id === item.id);
+    if (existing) {
+      return prev.map((i) =>
+        i.id === item.id ? { ...i, qty: i.qty + qty } : i
+      );
+    }
+    return [...prev, { ...item, qty }];
+  });
+  setIsOpen(true);
+};
 
   const removeItem = (id: string) =>
     setItems((prev) => prev.filter((i) => i.id !== id));

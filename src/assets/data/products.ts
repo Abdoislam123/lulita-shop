@@ -4,10 +4,13 @@ export type Product = {
   price: number;
   category: "skin-care" | "hair-care";
   section: string;
-  images: string[]; // أول صورة أساسية، والتانية بتظهر عند الـ hover
+  images: string[];
   inStock: boolean;
   bestSeller?: boolean;
   original?: boolean;
+  description?: string;   // جديد
+  ingredients?: string;   // جديد
+  howToUse?: string;      // جديد
 };
 
 const imgs = (seed: string) => [
