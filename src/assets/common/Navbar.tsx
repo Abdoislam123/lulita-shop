@@ -1,5 +1,5 @@
-import { useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
 import {
   FiMenu,
   FiX,
@@ -7,10 +7,11 @@ import {
   FiUser,
   FiShoppingBag,
   FiChevronDown,
+  FiArrowRight,
 } from "react-icons/fi";
 import { categories } from "../data/categories";
 import { useCart } from "../context/CartContext";
-
+import logo from "../../../public/lulitashop.jpeg";
 const slugify = (s: string) => s.toLowerCase().replace(/\s+/g, "-");
 
 const linkClass = ({ isActive }: { isActive: boolean }) =>
@@ -25,7 +26,30 @@ export default function Navbar() {
   const [query, setQuery] = useState("");
   const { count, openCart } = useCart();
   const navigate = useNavigate();
+  const [hidden, setHidden] = useState(false);
+const lastY = useRef(0);
 
+useEffect(() => {
+  const onScroll = () => {
+    const y = window.scrollY;
+
+    if (y < 80) {
+      setHidden(false); // قريب من فوق: ظاهر دايماً
+    } else if (y > lastY.current + 8) {
+      setHidden(true); // نازل لتحت: يختفي
+    } else if (y < lastY.current - 8) {
+      setHidden(false); // طالع لفوق: يظهر
+    }
+
+    lastY.current = y;
+  };
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  return () => window.removeEventListener("scroll", onScroll);
+}, []);
+
+// ما يختفيش لو قائمة الموبايل أو البحث مفتوحين
+const isHidden = hidden && !mobileOpen && !searchOpen;
   const closeMobile = () => {
     setMobileOpen(false);
     setMobileShopOpen(false);
@@ -40,12 +64,21 @@ export default function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-gray-200 bg-white text-black">
+    <header
+  className={`sticky top-0 z-50 border-b border-gray-200 bg-white text-black transition-transform duration-300 ${
+    isHidden ? "-translate-y-full" : "translate-y-0"
+  }`}
+>
       <div className="flex h-16 items-center justify-between px-4 md:grid md:grid-cols-[1fr_auto_1fr] md:px-8">
         {/* Logo (far left) */}
-        <Link to="/" className="justify-self-start font-display text-2xl font-semibold" onClick={closeMobile}>
-          Lulita
-        </Link>
+     <Link
+  to="/"
+  onClick={closeMobile}
+  className="flex items-center gap-2 justify-self-start"
+>
+  <img src={logo} alt="Lulita logo" className="h-9 w-9 object-contain" />
+  <span className="font-display text-2xl font-semibold">Lulita</span>
+</Link>
 
         {/* Desktop links */}
           <nav className="hidden items-center gap-8 md:flex">
@@ -55,40 +88,70 @@ export default function Navbar() {
 
           {/* Shop + dropdown */}
           <div className="group relative">
-            <NavLink
-              to="/shop"
-              className={(s) => `${linkClass(s)} inline-flex items-center gap-1`}
-            >
-              Shop <FiChevronDown size={14} />
-            </NavLink>
+  <NavLink
+    to="/shop"
+    className={(s) => `${linkClass(s)} inline-flex items-center gap-1`}
+  >
+    Shop
+    <FiChevronDown
+      size={14}
+      className="transition-transform duration-300 group-hover:rotate-180"
+    />
+  </NavLink>
 
-            <div className="invisible absolute left-0 top-full translate-y-2 pt-4 opacity-0 transition-all duration-500 ease-out group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
-              <div className="flex min-w-105 gap-12 rounded-xl border border-gray-100 bg-white p-6 shadow-lg">
-                {categories.map((cat) => (
-                  <div key={cat.slug}>
-                    <Link
-                      to={`/shop/${cat.slug}`}
-                      className="mb-3 block font-semibold hover:underline"
-                    >
-                      {cat.name}
-                    </Link>
-                    <ul className="space-y-2">
-                      {cat.sections.map((sec) => (
-                        <li key={sec}>
-                          <Link
-                            to={`/shop/${cat.slug}?section=${slugify(sec)}`}
-                            className="text-sm text-gray-600 hover:text-black hover:underline"
-                          >
-                            {sec}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
-            </div>
+  <div className="invisible absolute left-1/2 top-full -translate-x-1/2 pt-4 opacity-0 transition-all duration-300 ease-out group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+    <div className="relative translate-y-2 transition-transform duration-300 ease-out group-focus-within:translate-y-0 group-hover:translate-y-0">
+      <div className="absolute -top-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rotate-45 border-l border-t border-gray-100 bg-white" />
+
+      <div className="grid w-150 grid-cols-[1fr_1fr_1.1fr] overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-xl">
+        {categories.map((cat) => (
+          <div key={cat.slug} className="p-7">
+            <Link
+              to={`/shop/${cat.slug}`}
+              className="font-display text-lg font-semibold transition-colors duration-300 hover:text-gray-600"
+            >
+              {cat.name}
+            </Link>
+            <div className="mb-4 mt-2 h-0.5 w-8 rounded bg-brand-dark" />
+            <ul className="space-y-2.5">
+              {cat.sections.map((sec) => (
+                <li key={sec}>
+                  <Link
+                    to={`/shop/${cat.slug}?section=${slugify(sec)}`}
+                    className="inline-block text-sm text-gray-500 transition-all duration-300 hover:translate-x-1 hover:text-black"
+                  >
+                    {sec}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
+        ))}
+
+        <div className="flex flex-col justify-between bg-brand p-7">
+          <div>
+            <p className="text-xs font-medium uppercase tracking-widest text-gray-700">
+              New in
+            </p>
+            <p className="mt-2 font-display text-xl font-semibold leading-snug">
+              Fresh picks for your routine
+            </p>
+          </div>
+          <Link
+            to="/shop"
+            className="group/link mt-6 inline-flex items-center gap-2 text-sm font-medium"
+          >
+            Shop all
+            <FiArrowRight
+              size={16}
+              className="transition-transform duration-300 group-hover/link:translate-x-1"
+            />
+          </Link>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 
           <NavLink to="/about" className={linkClass}>
             About

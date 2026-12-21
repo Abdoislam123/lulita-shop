@@ -1,13 +1,14 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { FiMail, FiPhone, FiMapPin } from "react-icons/fi";
-import { FaInstagram, FaFacebookF, FaTiktok } from "react-icons/fa";
+import { FaInstagram, FaFacebookF, FaTiktok , FaWhatsapp  } from "react-icons/fa";
 import { categories } from "../data/categories";
 
 const socials = [
-  { icon: FaInstagram, label: "Instagram", href: "https://instagram.com" },
-  { icon: FaFacebookF, label: "Facebook", href: "https://facebook.com" },
-  { icon: FaTiktok, label: "TikTok", href: "https://tiktok.com" },
+  { icon: FaInstagram, label: "Instagram", href: "https://www.instagram.com/lulitashopp?hvrq=MWp2Y2E3ODFlbXZmZg==" },
+  { icon: FaFacebookF, label: "Facebook", href: "https://www.facebook.com/share/1EHzx3zxJB/" },
+  { icon: FaWhatsapp, label: "WhatsApp", href: "https://wa.me/201003005888" },
+  { icon: FaTiktok, label: "TikTok", href: "https://www.tiktok.com/@luluitashop?_r=1&_t=ZS-9CO9OdF9Rgd" },
 ];
 
 const helpLinks = [
@@ -145,13 +146,13 @@ export default function Footer() {
               </li>
               <li className="flex items-center gap-3">
                 <FiPhone size={16} className="shrink-0" />
-                <a href="tel:+201000000000" className="hover:text-black">
-                  +20 100 000 0000
+                <a href="tel:+201003005888" className="hover:text-black">
+                  +20 100 300 5888
                 </a>
               </li>
               <li className="flex items-center gap-3">
                 <FiMapPin size={16} className="shrink-0" />
-                <span>Cairo, Egypt</span>
+                <span>Sharqia, Egypt</span>
               </li>
             </ul>
           </div>
