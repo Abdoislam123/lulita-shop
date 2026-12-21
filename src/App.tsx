@@ -3,6 +3,8 @@ import Layout from './assets/Layout';
 import Home from './assets/pages/Home';
 import About from './assets/pages/About';
 import { CartProvider } from "./assets/context/CartContext";
+import Shop from './assets/pages/Shop';
+import { FavoritesProvider } from './assets/context/FavoritesContext';
 export default function App() {
   const router = createBrowserRouter([
   {
@@ -10,13 +12,18 @@ export default function App() {
     element: <Layout />,
     children: [
       { index: true, element: <Home /> },
+       { path: "shop", element: <Shop /> },
+        { path: "shop/:category", element: <Shop /> },
       { path: "about", element: <About /> },
     ],
   },
 ]);
   return (
     <CartProvider>
-      <RouterProvider router={router} />
+      <FavoritesProvider>
+        <RouterProvider router={router} />
+      </FavoritesProvider>
+      
     </CartProvider>
   );
 }

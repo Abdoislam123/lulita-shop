@@ -4,50 +4,26 @@ export type Product = {
   price: number;
   category: "skin-care" | "hair-care";
   section: string;
-  image: string;
+  images: string[]; // أول صورة أساسية، والتانية بتظهر عند الـ hover
   inStock: boolean;
   bestSeller?: boolean;
+  original?: boolean;
 };
 
+const imgs = (seed: string) => [
+  `https://picsum.photos/seed/${seed}a/600/750`,
+  `https://picsum.photos/seed/${seed}b/600/750`,
+];
+
 export const products: Product[] = [
-  {
-    _id: "1",
-    name: "Gentle Foaming Cleanser",
-    price: 320,
-    category: "skin-care",
-    section: "Cleansers",
-    image: "https://picsum.photos/seed/p1/600/700",
-    inStock: true,
-    bestSeller: true,
-  },
-  {
-    _id: "2",
-    name: "Hydrating Face Serum",
-    price: 450,
-    category: "skin-care",
-    section: "Serums",
-    image: "https://picsum.photos/seed/p2/600/700",
-    inStock: true,
-    bestSeller: true,
-  },
-  {
-    _id: "3",
-    name: "Nourishing Hair Oil",
-    price: 280,
-    category: "hair-care",
-    section: "Hair Oils",
-    image: "https://picsum.photos/seed/p3/600/700",
-    inStock: true,
-    bestSeller: true,
-  },
-  {
-    _id: "4",
-    name: "Repair Hair Mask",
-    price: 390,
-    category: "hair-care",
-    section: "Masks",
-    image: "https://picsum.photos/seed/p4/600/700",
-    inStock: false,
-    bestSeller: true,
-  },
+  { _id: "1", name: "Gentle Foaming Cleanser", price: 320, category: "skin-care", section: "Cleansers", images: imgs("p1"), inStock: true, bestSeller: true, original: true },
+  { _id: "2", name: "Hydrating Face Serum", price: 450, category: "skin-care", section: "Serums", images: imgs("p2"), inStock: true, bestSeller: true, original: true },
+  { _id: "3", name: "Nourishing Hair Oil", price: 280, category: "hair-care", section: "Hair Oils", images: imgs("p3"), inStock: true, bestSeller: true, original: true },
+  { _id: "4", name: "Repair Hair Mask", price: 390, category: "hair-care", section: "Masks", images: imgs("p4"), inStock: false, bestSeller: true, original: true },
+  { _id: "5", name: "Daily Moisturizer", price: 350, category: "skin-care", section: "Moisturizers", images: imgs("p5"), inStock: true, original: true },
+  { _id: "6", name: "SPF 50 Sunscreen", price: 300, category: "skin-care", section: "Sunscreen", images: imgs("p6"), inStock: true, original: true },
+  { _id: "7", name: "Smooth Shampoo", price: 220, category: "hair-care", section: "Shampoo", images: imgs("p7"), inStock: true, original: true },
+  { _id: "8", name: "Silky Conditioner", price: 240, category: "hair-care", section: "Conditioner", images: imgs("p8"), inStock: true, original: true },
+  { _id: "9", name: "Vitamin C Serum", price: 520, category: "skin-care", section: "Serums", images: imgs("p9"), inStock: true, original: true },
+  { _id: "10", name: "Deep Clean Cleanser", price: 290, category: "skin-care", section: "Cleansers", images: imgs("p10"), inStock: true, original: true },
 ];
