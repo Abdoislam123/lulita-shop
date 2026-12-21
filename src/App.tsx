@@ -6,6 +6,9 @@ import { CartProvider } from "./assets/context/CartContext";
 import Shop from './assets/pages/Shop';
 import { FavoritesProvider } from './assets/context/FavoritesContext';
 import ProductDetails from './assets/pages/ProductDetails';
+import Cart from './assets/pages/Cart';
+import Checkout from './assets/pages/Checkout';
+import OrderSuccess from './assets/pages/OrderSuccess';
 export default function App() {
   const router = createBrowserRouter([
   {
@@ -16,6 +19,9 @@ export default function App() {
        { path: "shop", element: <Shop /> },
         { path: "shop/:category", element: <Shop /> },
         { path: "product/:id", element: <ProductDetails /> },
+        { path: "cart", element: <Cart /> },
+{ path: "checkout", element: <Checkout /> },
+{ path: "order-success", element: <OrderSuccess /> },
       { path: "about", element: <About /> },
     ],
   },

@@ -15,9 +15,11 @@ type CartContextType = {
   closeCart: () => void;
   addItem: (item: Omit<CartItem, "qty">, qty?: number) => void;
   removeItem: (id: string) => void;
+  clearCart: () => void;
   updateQty: (id: string, qty: number) => void;
   count: number;
   total: number;
+  
 };
 
 const CartContext = createContext<CartContextType | null>(null);
@@ -41,6 +43,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   const removeItem = (id: string) =>
     setItems((prev) => prev.filter((i) => i.id !== id));
+    const clearCart = () => setItems([]);
+    
 
   const updateQty = (id: string, qty: number) =>
     setItems((prev) =>
@@ -61,6 +65,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
         closeCart: () => setIsOpen(false),
         addItem,
         removeItem,
+        clearCart,
         updateQty,
         count,
         total,
