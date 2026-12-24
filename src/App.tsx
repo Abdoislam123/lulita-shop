@@ -9,6 +9,7 @@ import ProductDetails from './assets/pages/ProductDetails';
 import Cart from './assets/pages/Cart';
 import Checkout from './assets/pages/Checkout';
 import OrderSuccess from './assets/pages/OrderSuccess';
+import Contact from './assets/pages/Contact';
 export default function App() {
   const router = createBrowserRouter([
   {
@@ -20,6 +21,7 @@ export default function App() {
         { path: "shop/:category", element: <Shop /> },
         { path: "product/:id", element: <ProductDetails /> },
         { path: "cart", element: <Cart /> },
+        { path: "contact", element: <Contact /> },
 { path: "checkout", element: <Checkout /> },
 { path: "order-success", element: <OrderSuccess /> },
       { path: "about", element: <About /> },
