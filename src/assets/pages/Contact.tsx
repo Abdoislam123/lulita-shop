@@ -112,7 +112,7 @@ export default function Contact() {
           </ul>
 
           <a
-            href="https://wa.me/201000000000"
+            href="https://wa.me/201003005888"
             target="_blank"
             rel="noopener noreferrer"
             className="mt-4 flex items-center justify-center gap-2 rounded-full bg-black py-3.5 text-sm font-medium text-white transition-colors duration-300 hover:bg-gray-800"
@@ -140,7 +140,7 @@ export default function Contact() {
         {/* Form */}
         <div className="rounded-3xl bg-gray-50 p-6 md:p-8">
           {sent ? (
-            <div className="flex h-full min-h-[320px] flex-col items-center justify-center text-center">
+            <div className="flex h-full min-h-80 flex-col items-center justify-center text-center">
               <div className="flex h-16 w-16 items-center justify-center rounded-full bg-brand">
                 <FiCheck size={28} />
               </div>
