@@ -1,10 +1,11 @@
 import { Link } from "react-router-dom";
 import { FiMinus, FiPlus, FiTrash2, FiShoppingBag } from "react-icons/fi";
 import { useCart } from "../context/CartContext";
+import CouponBox from "../../components/CouponBox";
 
 export default function Cart() {
-  const { items, updateQty, removeItem, total } = useCart();
-
+  const { items, updateQty, removeItem, total, discount } = useCart();
+  
   if (items.length === 0) {
     return (
       <div className="mx-auto flex max-w-7xl flex-col items-center px-4 py-24 text-center">
@@ -30,7 +31,7 @@ export default function Cart() {
         <ul className="divide-y divide-gray-200 border-y border-gray-200">
           {items.map((item) => (
             <li key={item.id} className="flex gap-4 py-5">
-              <Link to={`/product/${item.id}`}>
+              <Link to={`/product/${item.productId ?? item.id}`}>
                 <img
                   src={item.image}
                   alt={item.name}
@@ -42,11 +43,12 @@ export default function Cart() {
                 <div className="flex justify-between gap-3">
                   <div>
                     <Link
-                      to={`/product/${item.id}`}
+                      to={`/product/${item.productId ?? item.id}`}
                       className="text-sm font-medium transition-colors duration-300 hover:text-gray-600"
                     >
                       {item.name}
                     </Link>
+                    {item.size && <p className="text-xs text-gray-500">{item.size}</p>}
                     <p className="mt-1 text-sm text-gray-500">{item.price} EGP</p>
                   </div>
                   <button
@@ -85,23 +87,38 @@ export default function Cart() {
 
         {/* Summary */}
         <aside className="h-fit rounded-2xl bg-brand/40 p-6">
-          <h2 className="font-display text-xl font-semibold">Order summary</h2>
-          <div className="mt-4 flex justify-between text-sm">
-            <span className="text-gray-600">Subtotal</span>
-            <span className="font-medium">{total} EGP</span>
-          </div>
-          <p className="mt-2 text-xs text-gray-500">Shipping is calculated at checkout.</p>
+  <h2 className="font-display text-xl font-semibold">Order summary</h2>
 
-          <Link
-            to="/checkout"
-            className="mt-6 block rounded-full bg-black py-3 text-center text-sm font-medium text-white transition-colors duration-300 hover:bg-gray-800"
-          >
-            Proceed to checkout
-          </Link>
-          <Link to="/shop" className="mt-3 block text-center text-sm underline underline-offset-4">
-            Continue shopping
-          </Link>
-        </aside>
+  <div className="mt-4 flex justify-between text-sm">
+    <span className="text-gray-600">Subtotal</span>
+    <span className="font-medium">{total} EGP</span>
+  </div>
+
+  <CouponBox />
+
+  {discount > 0 && (
+    <div className="mt-4 flex justify-between text-sm">
+      <span className="text-gray-600">Discount</span>
+      <span className="font-medium">-{discount} EGP</span>
+    </div>
+  )}
+
+  <div className="mt-4 flex justify-between border-t border-black/10 pt-4 font-semibold">
+    <span>Total</span>
+    <span>{total - discount} EGP</span>
+  </div>
+  <p className="mt-2 text-xs text-gray-500">Shipping is calculated at checkout.</p>
+
+  <Link
+    to="/checkout"
+    className="mt-6 block rounded-full bg-black py-3 text-center text-sm font-medium text-white transition-colors duration-300 hover:bg-gray-800"
+  >
+    Proceed to checkout
+  </Link>
+  <Link to="/shop" className="mt-3 block text-center text-sm underline underline-offset-4">
+    Continue shopping
+  </Link>
+</aside>
       </div>
     </div>
   );

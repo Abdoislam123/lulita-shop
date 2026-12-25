@@ -10,6 +10,14 @@ import Cart from './assets/pages/Cart';
 import Checkout from './assets/pages/Checkout';
 import OrderSuccess from './assets/pages/OrderSuccess';
 import Contact from './assets/pages/Contact';
+import FAQ from './assets/pages/FAQ';
+import Shipping from './assets/pages/Shipping';
+import Login from './assets/pages/Login';
+import Register from './assets/pages/Register';
+import SplashScreen from "./components/SplashScreen";
+import Favorites from "./assets/pages/Favorites";
+import { ToastProvider } from "./assets/context/ToastContext";
+import NotFound from "./assets/pages/NotFound";
 export default function App() {
   const router = createBrowserRouter([
   {
@@ -21,20 +29,28 @@ export default function App() {
         { path: "shop/:category", element: <Shop /> },
         { path: "product/:id", element: <ProductDetails /> },
         { path: "cart", element: <Cart /> },
+        { path: "faq", element: <FAQ /> },
+{ path: "shipping", element: <Shipping /> },
+{ path: "login", element: <Login /> },
+{ path: "register", element: <Register /> },
         { path: "contact", element: <Contact /> },
 { path: "checkout", element: <Checkout /> },
 { path: "order-success", element: <OrderSuccess /> },
       { path: "about", element: <About /> },
+      { path: "favorites", element: <Favorites /> },
+{ path: "*", element: <NotFound /> },
     ],
   },
 ]);
   return (
+    <ToastProvider>
     <CartProvider>
       <FavoritesProvider>
+        <SplashScreen />
         <RouterProvider router={router} />
       </FavoritesProvider>
-      
     </CartProvider>
+    </ToastProvider>
   );
 }
 

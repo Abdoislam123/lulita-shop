@@ -7,6 +7,8 @@ import { products, type Product } from "../data/products";
 import { useCart } from "../context/CartContext";
 import { useFavorites } from "../context/FavoritesContext";
 import ProductCard from "../../components/ProductCard";
+import Stars from "../../components/Stars";
+import SizeSelector from "../../components/SizeSelector";
 
 function Accordion({ title, children }: { title: string; children: React.ReactNode }) {
   const [open, setOpen] = useState(false);
@@ -39,10 +41,13 @@ function Accordion({ title, children }: { title: string; children: React.ReactNo
 function ProductView({ product }: { product: Product }) {
   const [activeImg, setActiveImg] = useState(0);
   const [qty, setQty] = useState(1);
+  const [sizeIdx, setSizeIdx] = useState(0);
   const { addItem } = useCart();
   const { isFavorite, toggle } = useFavorites();
 
   const fav = isFavorite(product._id);
+  const size = product.sizes?.[sizeIdx];
+const price = size?.price ?? product.price;
   const catName = categories.find((c) => c.slug === product.category)?.name;
 
   const related = products
@@ -50,15 +55,17 @@ function ProductView({ product }: { product: Product }) {
     .slice(0, 4);
 
   const handleAdd = () =>
-    addItem(
-      {
-        id: product._id,
-        name: product.name,
-        price: product.price,
-        image: product.images[0],
-      },
-      qty
-    );
+  addItem(
+    {
+      id: size ? `${product._id}-${size.label}` : product._id,
+      productId: product._id,
+      name: product.name,
+      size: size?.label,
+      price,
+      image: product.images[0],
+    },
+    qty
+  );
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-6 md:px-8">
@@ -115,9 +122,15 @@ function ProductView({ product }: { product: Product }) {
             {product.section}
           </p>
           <h1 className="mt-1 font-display text-3xl font-semibold md:text-4xl">
+            {product.rating && (
+  <div className="mt-2 flex items-center gap-2">
+    <Stars rating={product.rating} />
+    <span className="text-sm text-gray-500">({product.reviews ?? 0} reviews)</span>
+  </div>
+)}
             {product.name}
           </h1>
-          <p className="mt-3 text-2xl font-semibold">{product.price} EGP</p>
+          <p className="mt-3 text-2xl font-semibold">{price} EGP</p>
 
           <div className="mt-4 flex flex-wrap gap-2">
             {product.original && (
@@ -137,7 +150,11 @@ function ProductView({ product }: { product: Product }) {
           <p className="mt-5 text-sm leading-relaxed text-gray-600">
             {product.description ?? "Product description coming soon."}
           </p>
-
+          {product.sizes && (
+  <div className="mt-6">
+    <SizeSelector sizes={product.sizes} value={sizeIdx} onChange={setSizeIdx} />
+  </div>
+)}
           {/* Qty + actions */}
           <div className="mt-6 flex items-center gap-3">
             <div className="inline-flex items-center rounded-full border border-gray-300">

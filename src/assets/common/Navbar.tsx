@@ -8,10 +8,13 @@ import {
   FiShoppingBag,
   FiChevronDown,
   FiArrowRight,
+  FiHeart,
 } from "react-icons/fi";
+import { useFavorites } from "../context/FavoritesContext";
 import { categories } from "../data/categories";
 import { useCart } from "../context/CartContext";
-import logo from "../../../public/lulitashop.jpeg";
+import { products } from "../data/products";
+
 const slugify = (s: string) => s.toLowerCase().replace(/\s+/g, "-");
 
 const linkClass = ({ isActive }: { isActive: boolean }) =>
@@ -25,6 +28,7 @@ export default function Navbar() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState("");
   const { count, openCart } = useCart();
+  const { ids: favIds } = useFavorites();
   const navigate = useNavigate();
   const [hidden, setHidden] = useState(false);
 const lastY = useRef(0);
@@ -54,7 +58,17 @@ const isHidden = hidden && !mobileOpen && !searchOpen;
     setMobileOpen(false);
     setMobileShopOpen(false);
   };
+  const closeSearch = () => {
+  setSearchOpen(false);
+  setQuery("");
+};
 
+const suggestions =
+  query.trim().length >= 2
+    ? products
+        .filter((p) => p.name.toLowerCase().includes(query.trim().toLowerCase()))
+        .slice(0, 5)
+    : [];
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
     if (!query.trim()) return;
@@ -76,7 +90,7 @@ const isHidden = hidden && !mobileOpen && !searchOpen;
   onClick={closeMobile}
   className="flex items-center gap-2 justify-self-start"
 >
-  <img src={logo} alt="Lulita logo" className="h-9 w-9 object-contain" />
+  <img src="/lulitashop.jpeg" alt="Lulita logo" className="h-9 w-9 object-contain" />
   <span className="font-display text-2xl font-semibold">Lulita</span>
 </Link>
 
@@ -170,6 +184,18 @@ const isHidden = hidden && !mobileOpen && !searchOpen;
           >
             <FiSearch size={20} />
           </button>
+          <Link
+  to="/favorites"
+  aria-label="Favorites"
+  className="relative hidden rounded-full p-2 transition-colors duration-300 hover:bg-brand sm:block"
+>
+  <FiHeart size={20} />
+  {favIds.length > 0 && (
+    <span className="absolute -right-0.5 -top-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-black px-1 text-[11px] text-white">
+      {favIds.length}
+    </span>
+  )}
+</Link>
           <Link to="/login" aria-label="Account" className="rounded-full p-2 transition-colors duration-300 hover:bg-brand">
             <FiUser size={20} />
           </Link>
@@ -197,24 +223,43 @@ const isHidden = hidden && !mobileOpen && !searchOpen;
 
       {/* Search bar */}
       {searchOpen && (
-        <form
-          onSubmit={handleSearch}
-          className="border-t border-gray-100 bg-white px-4 py-3"
-        >
-          <div className="flex gap-2 md:px-4">
-            <input
-              autoFocus
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search products..."
-              className="flex-1 rounded-lg border border-gray-300 px-4 py-2 text-sm outline-none focus:border-black"
-            />
-            <button className="rounded-lg bg-brand px-5 py-2 text-sm font-medium transition-colors duration-300 hover:bg-brand-dark">
-              Search
-            </button>
-          </div>
-        </form>
-      )}
+  <div className="border-t border-gray-100 bg-white px-4 py-3">
+    <form onSubmit={handleSearch} className="flex gap-2 md:px-4">
+      <input
+        autoFocus
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+        placeholder="Search products..."
+        className="flex-1 rounded-lg border border-gray-300 px-4 py-2 text-sm outline-none focus:border-black"
+      />
+      <button className="rounded-lg bg-brand px-5 py-2 text-sm font-medium transition-colors duration-300 hover:bg-brand-dark">
+        Search
+      </button>
+    </form>
+
+    {suggestions.length > 0 && (
+      <ul className="mt-2 md:px-4">
+        {suggestions.map((p) => (
+          <li key={p._id}>
+            <Link
+              to={`/product/${p._id}`}
+              onClick={closeSearch}
+              className="flex items-center gap-3 rounded-lg px-2 py-2 transition-colors duration-300 hover:bg-brand/30"
+            >
+              <img src={p.images[0]} alt="" className="h-12 w-10 rounded-md object-cover" />
+              <span className="flex-1 text-sm">{p.name}</span>
+              <span className="text-sm font-medium">{p.price} EGP</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    )}
+
+    {query.trim().length >= 2 && suggestions.length === 0 && (
+      <p className="mt-3 text-sm text-gray-500 md:px-4">No products found</p>
+    )}
+  </div>
+)}
 
       {/* Mobile menu */}
       {mobileOpen && (

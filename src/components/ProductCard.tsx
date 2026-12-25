@@ -1,24 +1,37 @@
-import { Link } from "react-router-dom";
-import { FiShoppingBag, FiCheck } from "react-icons/fi";
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { FiShoppingBag, FiCheck, FiEye } from "react-icons/fi";
 import { FaHeart, FaRegHeart } from "react-icons/fa";
 import type { Product } from "../assets/data/products";
 import { useCart } from "../assets/context/CartContext";
 import { useFavorites } from "../assets/context/FavoritesContext";
+import Stars from "./Stars";
+import QuickView from "./QuickView";
 
 export default function ProductCard({ product }: { product: Product }) {
   const { addItem } = useCart();
   const { isFavorite, toggle } = useFavorites();
+  const navigate = useNavigate();
+  const [quickOpen, setQuickOpen] = useState(false);
 
   const fav = isFavorite(product._id);
   const [first, second] = product.images;
+  const hasSizes = !!product.sizes?.length;
 
-  const handleAdd = () =>
+  // لو المنتج له أحجام، لازم الزبونة تختار الحجم الأول من صفحته
+  const handleAdd = () => {
+    if (hasSizes) {
+      navigate(`/product/${product._id}`);
+      return;
+    }
     addItem({
       id: product._id,
+      productId: product._id,
       name: product.name,
       price: product.price,
       image: first,
     });
+  };
 
   return (
     <div className="group">
@@ -69,6 +82,15 @@ export default function ProductCard({ product }: { product: Product }) {
           )}
         </button>
 
+        {/* Quick view (desktop hover) */}
+        <button
+          onClick={() => setQuickOpen(true)}
+          aria-label="Quick view"
+          className="absolute right-3 top-14 hidden h-9 w-9 items-center justify-center rounded-full bg-white/90 opacity-0 shadow-sm transition-all duration-300 hover:scale-110 group-hover:opacity-100 md:flex"
+        >
+          <FiEye size={16} />
+        </button>
+
         {/* Desktop hover panel */}
         <div className="absolute inset-x-3 bottom-3 hidden translate-y-[130%] flex-col gap-2 transition-transform duration-300 ease-out group-hover:translate-y-0 md:flex">
           {product.original && (
@@ -82,11 +104,11 @@ export default function ProductCard({ product }: { product: Product }) {
             className="flex w-full items-center justify-center gap-2 rounded-full bg-white py-2.5 text-sm font-medium shadow-sm transition-colors duration-300 hover:bg-brand disabled:cursor-not-allowed disabled:bg-gray-200 disabled:text-gray-400"
           >
             <FiShoppingBag size={16} />
-            {product.inStock ? "Add to cart" : "Sold out"}
+            {!product.inStock ? "Sold out" : hasSizes ? "Select size" : "Add to cart"}
           </button>
         </div>
 
-        {/* Mobile quick-add (مفيش hover على الموبايل) */}
+        {/* Mobile quick-add */}
         <button
           disabled={!product.inStock}
           onClick={handleAdd}
@@ -108,8 +130,23 @@ export default function ProductCard({ product }: { product: Product }) {
         >
           {product.name}
         </Link>
-        <p className="mt-1 text-sm font-semibold">{product.price} EGP</p>
+
+        {product.rating && (
+          <div className="mt-1 flex items-center gap-1.5">
+            <Stars rating={product.rating} size={12} />
+            <span className="text-xs text-gray-400">({product.reviews ?? 0})</span>
+          </div>
+        )}
+
+        <p className="mt-1 text-sm font-semibold">
+          {hasSizes && <span className="font-normal text-gray-500">From </span>}
+          {product.price} EGP
+        </p>
       </div>
+
+      {quickOpen && (
+        <QuickView product={product} onClose={() => setQuickOpen(false)} />
+      )}
     </div>
   );
 }

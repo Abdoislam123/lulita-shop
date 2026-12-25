@@ -1,16 +1,19 @@
 export type Product = {
   _id: string;
   name: string;
-  price: number;
+  price: number; // لو في أحجام، ده أقل سعر
   category: "skin-care" | "hair-care";
   section: string;
   images: string[];
   inStock: boolean;
   bestSeller?: boolean;
   original?: boolean;
-  description?: string;   // جديد
-  ingredients?: string;   // جديد
-  howToUse?: string;      // جديد
+  description?: string;
+  ingredients?: string;
+  howToUse?: string;
+  rating?: number;
+  reviews?: number;
+  sizes?: { label: string; price: number }[];
 };
 
 const imgs = (seed: string) => [
@@ -19,7 +22,7 @@ const imgs = (seed: string) => [
 ];
 
 export const products: Product[] = [
-  { _id: "1", name: "Gentle Foaming Cleanser", price: 320, category: "skin-care", section: "Cleansers", images: imgs("p1"), inStock: true, bestSeller: true, original: true },
+  { _id: "1", name: "Gentle Foaming Cleanser",rating: 4.5, reviews: 24, price: 320, category: "skin-care", section: "Cleansers", images: imgs("p1"), inStock: true, bestSeller: true, original: true },
   { _id: "2", name: "Hydrating Face Serum", price: 450, category: "skin-care", section: "Serums", images: imgs("p2"), inStock: true, bestSeller: true, original: true },
   { _id: "3", name: "Nourishing Hair Oil", price: 280, category: "hair-care", section: "Hair Oils", images: imgs("p3"), inStock: true, bestSeller: true, original: true },
   { _id: "4", name: "Repair Hair Mask", price: 390, category: "hair-care", section: "Masks", images: imgs("p4"), inStock: false, bestSeller: true, original: true },

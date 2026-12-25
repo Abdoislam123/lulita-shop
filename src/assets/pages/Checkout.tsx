@@ -39,7 +39,7 @@ const inputClass = (hasError: boolean) =>
   }`;
 
 export default function Checkout() {
-  const { items, total, clearCart } = useCart();
+  const { items, total, discount, clearCart } = useCart();
   const navigate = useNavigate();
 
   const [form, setForm] = useState<Form>({
@@ -51,8 +51,9 @@ export default function Checkout() {
   });
   const [errors, setErrors] = useState<Errors>({});
 
-  const shipping = total >= FREE_SHIPPING_OVER ? 0 : SHIPPING_FEE;
-  const grandTotal = total + shipping;
+  const afterDiscount = total - discount;
+const shipping = afterDiscount >= FREE_SHIPPING_OVER ? 0 : SHIPPING_FEE;
+const grandTotal = afterDiscount + shipping;
 
   const set = (key: keyof Form) => (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
@@ -187,6 +188,12 @@ export default function Checkout() {
               <span className="text-gray-600">Subtotal</span>
               <span>{total} EGP</span>
             </div>
+            {discount > 0 && (
+  <div className="flex justify-between">
+    <span className="text-gray-600">Discount</span>
+    <span>-{discount} EGP</span>
+  </div>
+)}
             <div className="flex justify-between">
               <span className="text-gray-600">Shipping</span>
               <span>{shipping === 0 ? "Free" : `${shipping} EGP`}</span>
