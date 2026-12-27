@@ -18,6 +18,8 @@ import SplashScreen from "./components/SplashScreen";
 import Favorites from "./assets/pages/Favorites";
 import { ToastProvider } from "./assets/context/ToastContext";
 import NotFound from "./assets/pages/NotFound";
+import { ThemeProvider } from "./assets/context/ThemeContext";
+import { LanguageProvider } from "./assets/context/LanguageContext";
 export default function App() {
   const router = createBrowserRouter([
   {
@@ -43,6 +45,8 @@ export default function App() {
   },
 ]);
   return (
+     <LanguageProvider>
+    <ThemeProvider>
     <ToastProvider>
     <CartProvider>
       <FavoritesProvider>
@@ -51,6 +55,8 @@ export default function App() {
       </FavoritesProvider>
     </CartProvider>
     </ToastProvider>
+    </ThemeProvider>
+    </LanguageProvider>
   );
 }
 

@@ -9,11 +9,16 @@ import {
   FiChevronDown,
   FiArrowRight,
   FiHeart,
+   FiSun,
+   FiMoon,
+   FiGlobe,
 } from "react-icons/fi";
 import { useFavorites } from "../context/FavoritesContext";
 import { categories } from "../data/categories";
 import { useCart } from "../context/CartContext";
 import { products } from "../data/products";
+import { useTheme } from "../context/ThemeContext";
+import { useLanguage } from "../context/LanguageContext";
 
 const slugify = (s: string) => s.toLowerCase().replace(/\s+/g, "-");
 
@@ -28,6 +33,8 @@ export default function Navbar() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState("");
   const { count, openCart } = useCart();
+  const { t, toggleLang } = useLanguage();
+  const { theme, toggleTheme } = useTheme();
   const { ids: favIds } = useFavorites();
   const navigate = useNavigate();
   const [hidden, setHidden] = useState(false);
@@ -91,13 +98,13 @@ const suggestions =
   className="flex items-center gap-2 justify-self-start"
 >
   <img src="/lulitashop.jpeg" alt="Lulita logo" className="h-9 w-9 object-contain" />
-  <span className="font-display text-2xl font-semibold">Lulita</span>
+  <span className="font-brand text-2xl font-semibold">Lulita</span>
 </Link>
 
         {/* Desktop links */}
           <nav className="hidden items-center gap-8 md:flex">
           <NavLink to="/" end className={linkClass}>
-            Home
+            {t("nav.home")}
           </NavLink>
 
           {/* Shop + dropdown */}
@@ -106,7 +113,7 @@ const suggestions =
     to="/shop"
     className={(s) => `${linkClass(s)} inline-flex items-center gap-1`}
   >
-    Shop
+    {t("nav.shop")}
     <FiChevronDown
       size={14}
       className="transition-transform duration-300 group-hover:rotate-180"
@@ -145,20 +152,20 @@ const suggestions =
         <div className="flex flex-col justify-between bg-brand p-7">
           <div>
             <p className="text-xs font-medium uppercase tracking-widest text-gray-700">
-              New in
+              {t("nav.newIn")}
             </p>
             <p className="mt-2 font-display text-xl font-semibold leading-snug">
-              Fresh picks for your routine
+              {t("nav.freshPicks")}
             </p>
           </div>
           <Link
             to="/shop"
             className="group/link mt-6 inline-flex items-center gap-2 text-sm font-medium"
           >
-            Shop all
+           {t("nav.shopAll")}
             <FiArrowRight
               size={16}
-              className="transition-transform duration-300 group-hover/link:translate-x-1"
+              className="transition-transform duration-300 group-hover/link:translate-x-1 rtl:-scale-x-100 rtl:group-hover/link:-translate-x-1"
             />
           </Link>
         </div>
@@ -168,7 +175,7 @@ const suggestions =
 </div>
 
           <NavLink to="/about" className={linkClass}>
-            About
+            {t("nav.about")}
           </NavLink>
           <NavLink to="/contact" className={linkClass}>
             Contact
@@ -178,49 +185,56 @@ const suggestions =
         {/* Icons (far right) */}
         <div className="flex items-center justify-end gap-1 md:gap-2">
           <button
-            aria-label="Search"
+  aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+  onClick={toggleTheme}
+  className="rounded-full p-2.5 transition-colors duration-300 hover:bg-brand hidden md:flex"
+>
+  {theme === "dark" ? <FiSun size={20} /> : <FiMoon size={20} />}
+</button>
+          <button
+            aria-label={t("nav.search")}
             onClick={() => setSearchOpen(!searchOpen)}
-            className="rounded-full p-2 transition-colors duration-300 hover:bg-brand"
+            className="rounded-full p-2.5 transition-colors duration-300 hover:bg-brand"
           >
             <FiSearch size={20} />
           </button>
           <Link
   to="/favorites"
-  aria-label="Favorites"
-  className="relative hidden rounded-full p-2 transition-colors duration-300 hover:bg-brand sm:block"
+ aria-label={t("nav.favorites")}
+  className="relative hidden rounded-full p-2.5 transition-colors duration-300 hover:bg-brand sm:block"
 >
   <FiHeart size={20} />
   {favIds.length > 0 && (
-    <span className="absolute -right-0.5 -top-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-black px-1 text-[11px] text-white">
+    <span className="absolute -end-0.5 -top-0.5 flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-black px-1 text-[11px] text-white">
       {favIds.length}
     </span>
   )}
 </Link>
-          <Link to="/login" aria-label="Account" className="rounded-full p-2 transition-colors duration-300 hover:bg-brand">
+          <Link to="/login" aria-label={t("nav.account")} className="hidden rounded-full p-2.5 transition-colors duration-300 hover:bg-brand sm:block">
             <FiUser size={20} />
           </Link>
           <button
-            aria-label="Cart"
+            aria-label={t("nav.cart")}
             onClick={openCart}
-            className="relative rounded-full p-2 transition-colors duration-300 hover:bg-brand"
+            className="relative rounded-full p-2.5 transition-colors duration-300 hover:bg-brand"
           >
             <FiShoppingBag size={20} />
             {count > 0 && (
-              <span className="absolute -right-0.5 -top-0.5 flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-black px-1 text-[11px] text-white">
+              <span className="absolute -end-0.5 -top-0.5 flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-black px-1 text-[11px] text-white">
                 {count}
               </span>
             )}
           </button>
           <button
-            className="rounded-full p-2 transition-colors duration-300 hover:bg-brand md:hidden"
+            className="rounded-full p-2.5 transition-colors duration-300 hover:bg-brand md:hidden"
             onClick={() => setMobileOpen(!mobileOpen)}
-            aria-label="Menu"
+            aria-label={t("nav.menu")}
           >
             {mobileOpen ? <FiX size={22} /> : <FiMenu size={22} />}
           </button>
         </div>
       </div>
-
+      
       {/* Search bar */}
       {searchOpen && (
   <div className="border-t border-gray-100 bg-white px-4 py-3">
@@ -229,11 +243,11 @@ const suggestions =
         autoFocus
         value={query}
         onChange={(e) => setQuery(e.target.value)}
-        placeholder="Search products..."
+        placeholder={t("nav.searchPlaceholder")}
         className="flex-1 rounded-lg border border-gray-300 px-4 py-2 text-sm outline-none focus:border-black"
       />
       <button className="rounded-lg bg-brand px-5 py-2 text-sm font-medium transition-colors duration-300 hover:bg-brand-dark">
-        Search
+        {t("nav.search")}
       </button>
     </form>
 
@@ -256,7 +270,7 @@ const suggestions =
     )}
 
     {query.trim().length >= 2 && suggestions.length === 0 && (
-      <p className="mt-3 text-sm text-gray-500 md:px-4">No products found</p>
+      <p className="mt-3 text-sm text-gray-500 md:px-4">{t("nav.noResults")}</p>
     )}
   </div>
 )}
@@ -307,11 +321,34 @@ const suggestions =
           )}
 
           <NavLink to="/about" onClick={closeMobile} className="block border-b border-gray-100 py-3">
-            About
+            {t("nav.about")}
           </NavLink>
-          <NavLink to="/contact" onClick={closeMobile} className="block py-3">
-            Contact
+          <NavLink to="/contact" onClick={closeMobile} className="block border-b border-gray-100 py-3">
+            {t("nav.contact")}
           </NavLink>
+          <NavLink to="/favorites" onClick={closeMobile} className="block border-b border-gray-100 py-3">
+  {t("nav.favorites")}
+</NavLink>
+<NavLink to="/login" onClick={closeMobile} className="block py-3">
+  {t("nav.account")}
+</NavLink>
+
+<div className="mt-3 grid grid-cols-2 gap-2 border-t border-gray-100 pt-4">
+  <button
+    onClick={toggleLang}
+    className="flex items-center justify-center gap-2 rounded-xl border border-gray-200 py-3 text-sm font-medium"
+  >
+    <FiGlobe size={16} />
+    {t("lang.other")}
+  </button>
+  <button
+    onClick={toggleTheme}
+    className="flex items-center justify-center gap-2 rounded-xl border border-gray-200 py-3 text-sm font-medium"
+  >
+    {theme === "dark" ? <FiSun size={16} /> : <FiMoon size={16} />}
+    {theme === "dark" ? t("theme.toLight") : t("theme.toDark")}
+  </button>
+</div>
         </nav>
       )}
     </header>

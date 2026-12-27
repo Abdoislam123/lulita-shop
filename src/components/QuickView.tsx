@@ -42,12 +42,12 @@ export default function QuickView({ product, onClose }: Props) {
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[80] flex items-center justify-center p-4"
+      className="fixed inset-0 z-80 flex items-center justify-center p-4"
       role="dialog"
       aria-modal="true"
       aria-label={product.name}
     >
-      <div onClick={onClose} className="absolute inset-0 bg-black/40" />
+      <div onClick={onClose} className="absolute inset-0 bg-[#000000]/40" />
 
       <div className="modal-in relative grid max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-3xl bg-white md:grid-cols-2">
         <button
@@ -58,7 +58,7 @@ export default function QuickView({ product, onClose }: Props) {
           <FiX size={18} />
         </button>
 
-        <div className="aspect-[4/5] bg-gray-100 md:aspect-auto md:min-h-[420px]">
+        <div className="aspect-4/5 bg-gray-100 md:aspect-auto md:min-h-105">
           <img
             src={product.images[0]}
             alt={product.name}

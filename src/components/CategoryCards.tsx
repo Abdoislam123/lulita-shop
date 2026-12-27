@@ -26,15 +26,15 @@ export default function CategoryCards() {
           <Link
             key={item.name}
             to={item.to}
-            className="group relative block aspect-[4/3] overflow-hidden rounded-2xl"
+            className="group relative block aspect-4/3 overflow-hidden rounded-2xl"
           >
             <img
               src={item.image}
               alt={item.name}
               className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
-            <div className="absolute bottom-6 left-6 right-6 flex items-center justify-between text-white">
+            <div className="absolute inset-0 bg-linear-to-t from-[#000000]/50 to-transparent" />
+            <div className="absolute bottom-6 left-6 right-6 flex items-center justify-between text-[#ffffff]">
               <span className="font-display text-2xl font-semibold">
                 {item.name}
               </span>

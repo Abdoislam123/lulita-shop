@@ -10,9 +10,9 @@ export default function PromoBanner() {
           alt="Lulita routine"
           className="h-80 w-full object-cover md:h-96"
         />
-        <div className="absolute inset-0 bg-black/30" />
+        <div className="absolute inset-0 bg-[#000000]/30" />
 
-        <div className="absolute inset-0 flex flex-col items-start justify-center px-6 text-white md:px-16">
+        <div className="absolute inset-0 flex flex-col items-start justify-center px-6 text-[#ffffff] md:px-16">
           <p className="text-xs font-medium uppercase tracking-widest">
             Build your routine
           </p>

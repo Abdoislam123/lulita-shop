@@ -28,7 +28,7 @@ export default function CartDrawer() {
       {/* Overlay */}
       <div
         onClick={closeCart}
-        className={`absolute inset-0 bg-black/40 transition-opacity duration-500 ${
+        className={`absolute inset-0 bg-[#000000]/40 transition-opacity duration-500 ${
           isOpen ? "opacity-100" : "opacity-0"
         }`}
       />
