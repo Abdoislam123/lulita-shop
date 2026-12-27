@@ -10,8 +10,18 @@ import {
 import { dictionaries, type Lang, type TranslationKey } from "../data/translations";
 
 const KEY = "lulita-lang";
+
 // اللغة الافتراضية للزائر الجديد. غيّرها لـ "ar" لما كل الصفحات تتترجم
-const DEFAULT_LANG: Lang = "en";
+function getInitialLang(): Lang {
+  try {
+    const saved = localStorage.getItem(KEY);
+    if (saved === "en" || saved === "ar") return saved;
+  } catch {
+    /* ignore */
+  }
+  // أول زيارة: لغة المتصفح
+  return navigator.language?.toLowerCase().startsWith("ar") ? "ar" : "en";
+}
 
 type Vars = Record<string, string | number>;
 
@@ -26,15 +36,7 @@ type LanguageContextType = {
 
 const LanguageContext = createContext<LanguageContextType | null>(null);
 
-function getInitialLang(): Lang {
-  try {
-    const saved = localStorage.getItem(KEY);
-    if (saved === "en" || saved === "ar") return saved;
-  } catch {
-    /* ignore */
-  }
-  return DEFAULT_LANG;
-}
+
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>(getInitialLang);

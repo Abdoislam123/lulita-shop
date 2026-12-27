@@ -7,25 +7,23 @@ type Props = {
   value: string;
   options: Option[];
   onChange: (value: string) => void;
+  label: string;
+  ariaLabel: string;
 };
 
-export default function SortDropdown({ value, options, onChange }: Props) {
+export default function SortDropdown({ value, options, onChange, label, ariaLabel }: Props) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
-
   const current = options.find((o) => o.value === value) ?? options[0];
 
-  // اقفل لما تضغط برا أو تدوس Esc
   useEffect(() => {
     if (!open) return;
-
     const onClick = (e: MouseEvent) => {
       if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
     };
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpen(false);
     };
-
     document.addEventListener("mousedown", onClick);
     document.addEventListener("keydown", onKey);
     return () => {
@@ -41,11 +39,12 @@ export default function SortDropdown({ value, options, onChange }: Props) {
         onClick={() => setOpen(!open)}
         aria-haspopup="listbox"
         aria-expanded={open}
-        className={`inline-flex items-center gap-2 rounded-full border bg-white px-4 py-1.5 text-sm transition-colors duration-300 ${
+        aria-label={ariaLabel}
+        className={`inline-flex items-center gap-2 rounded-full border bg-white px-4 py-2 text-sm transition-colors duration-300 ${
           open ? "border-black" : "border-gray-300 hover:border-black"
         }`}
       >
-        <span className="text-gray-500">Sort:</span>
+        <span className="text-gray-500">{label}</span>
         <span className="font-medium">{current.label}</span>
         <FiChevronDown
           size={14}
@@ -54,7 +53,7 @@ export default function SortDropdown({ value, options, onChange }: Props) {
       </button>
 
       <div
-        className={`absolute right-0 top-full z-30 mt-2 w-56 origin-top-right rounded-2xl border border-gray-100 bg-white p-1.5 shadow-xl transition-all duration-200 ease-out ${
+        className={`absolute end-0 top-full z-30 mt-2 w-60 origin-top rounded-2xl border border-gray-100 bg-white p-1.5 shadow-xl transition-all duration-200 ease-out ${
           open
             ? "visible translate-y-0 scale-100 opacity-100"
             : "invisible -translate-y-1 scale-95 opacity-0"
@@ -71,7 +70,7 @@ export default function SortDropdown({ value, options, onChange }: Props) {
                     onChange(opt.value);
                     setOpen(false);
                   }}
-                  className={`flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-sm transition-colors duration-200 ${
+                  className={`flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-start text-sm transition-colors duration-200 ${
                     selected
                       ? "bg-brand font-medium"
                       : "text-gray-600 hover:bg-brand/40 hover:text-black"

@@ -3,16 +3,11 @@
   <head>
     <script>
   try {
-    var t = localStorage.getItem("lulita-theme");
-    if (t === "dark" || (!t && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
-      document.documentElement.classList.add("dark");
-    }
-      try {
-    if (localStorage.getItem("lulita-lang") === "ar") {
+    var l = localStorage.getItem("lulita-lang");
+    if (l === "ar" || (!l && (navigator.language || "").toLowerCase().indexOf("ar") === 0)) {
       document.documentElement.lang = "ar";
       document.documentElement.dir = "rtl";
     }
-  } catch (e) {}
   } catch (e) {}
 </script>
     <meta charset="UTF-8" />

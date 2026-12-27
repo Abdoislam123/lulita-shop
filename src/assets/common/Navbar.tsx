@@ -19,6 +19,7 @@ import { useCart } from "../context/CartContext";
 import { products } from "../data/products";
 import { useTheme } from "../context/ThemeContext";
 import { useLanguage } from "../context/LanguageContext";
+import { useCatalog } from "../context/useCatalog";
 
 const slugify = (s: string) => s.toLowerCase().replace(/\s+/g, "-");
 
@@ -34,6 +35,7 @@ export default function Navbar() {
   const [query, setQuery] = useState("");
   const { count, openCart } = useCart();
   const { t, toggleLang } = useLanguage();
+  const { catName, secName, pName } = useCatalog();
   const { theme, toggleTheme } = useTheme();
   const { ids: favIds } = useFavorites();
   const navigate = useNavigate();
@@ -70,10 +72,13 @@ const isHidden = hidden && !mobileOpen && !searchOpen;
   setQuery("");
 };
 
+const sq = query.trim().toLowerCase();
 const suggestions =
-  query.trim().length >= 2
+  sq.length >= 2
     ? products
-        .filter((p) => p.name.toLowerCase().includes(query.trim().toLowerCase()))
+        .filter(
+          (p) => p.name.toLowerCase().includes(sq) || pName(p).toLowerCase().includes(sq)
+        )
         .slice(0, 5)
     : [];
   const handleSearch = (e: React.FormEvent) => {
@@ -131,7 +136,7 @@ const suggestions =
               to={`/shop/${cat.slug}`}
               className="font-display text-lg font-semibold transition-colors duration-300 hover:text-gray-600"
             >
-              {cat.name}
+              {catName(cat)}
             </Link>
             <div className="mb-4 mt-2 h-0.5 w-8 rounded bg-brand-dark" />
             <ul className="space-y-2.5">
@@ -141,7 +146,7 @@ const suggestions =
                     to={`/shop/${cat.slug}?section=${slugify(sec)}`}
                     className="inline-block text-sm text-gray-500 transition-all duration-300 hover:translate-x-1 hover:text-black"
                   >
-                    {sec}
+                    {secName(sec)}
                   </Link>
                 </li>
               ))}
@@ -261,8 +266,8 @@ const suggestions =
               className="flex items-center gap-3 rounded-lg px-2 py-2 transition-colors duration-300 hover:bg-brand/30"
             >
               <img src={p.images[0]} alt="" className="h-12 w-10 rounded-md object-cover" />
-              <span className="flex-1 text-sm">{p.name}</span>
-              <span className="text-sm font-medium">{p.price} EGP</span>
+              <span className="flex-1 text-sm">{pName(p)}</span>
+              <span className="text-sm font-medium">{p.price} {t("currency")}</span>
             </Link>
           </li>
         ))}
