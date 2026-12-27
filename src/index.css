@@ -92,3 +92,20 @@ html {
     font-size: 16px; /* يمنع الـ zoom التلقائي في iPhone */
   }
 }
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(36px); }
+  to { opacity: 1; transform: none; }
+}
+.fade-up { animation: fade-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.ad-1 { animation-delay: 0.1s; }
+.ad-2 { animation-delay: 0.2s; }
+.ad-3 { animation-delay: 0.3s; }
+.ad-4 { animation-delay: 0.4s; }
+.ad-5 { animation-delay: 0.5s; }
+
+/* الحركة ما تبدأش إلا لما شاشة التحميل (Splash) تخلص */
+html[data-splash="on"] .fade-up { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-up { animation: none; }
+}

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState , useLayoutEffect} from "react";
 
 
 // خليها false لو عاوز الشاشة تظهر مع كل Refresh (مفيد وقت التجربة)
@@ -18,6 +18,15 @@ function alreadySeen() {
 export default function SplashScreen() {
   const [visible, setVisible] = useState(() => !alreadySeen());
   const [leaving, setLeaving] = useState(false);
+  const active = visible && !leaving;
+
+useLayoutEffect(() => {
+  if (active) document.documentElement.dataset.splash = "on";
+  else delete document.documentElement.dataset.splash;
+  return () => {
+    delete document.documentElement.dataset.splash;
+  };
+}, [active]);
 
   useEffect(() => {
     if (!visible) return;

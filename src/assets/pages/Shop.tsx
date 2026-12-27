@@ -1,11 +1,12 @@
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { FiX } from "react-icons/fi";
 import { categories } from "../data/categories";
 import { products } from "../data/products";
 import ProductCard from "../../components/ProductCard";
 import SortDropdown from "../../components/SortDropdown";
-
+import PageLoader from "../../components/PageLoader";
+import Reveal from "../../components/Reveal";
 const slugify = (s: string) => s.toLowerCase().replace(/\s+/g, "-");
 const sortOptions = [
   { value: "default", label: "Featured" },
@@ -16,6 +17,13 @@ const sortOptions = [
 export default function Shop() {
   const { category } = useParams();
   const [params, setParams] = useSearchParams();
+  const [loading, setLoading] = useState(true);
+
+useEffect(() => {
+  setLoading(true);
+  const timer = setTimeout(() => setLoading(false), 700);
+  return () => clearTimeout(timer);
+}, [category]);
 
   const section = params.get("section") ?? "";
   const search = params.get("search") ?? "";
@@ -47,7 +55,7 @@ export default function Shop() {
     setParams(next);
   };
 
-  if (invalidCategory) {
+  if (invalidCategory){
     return (
       <div className="mx-auto max-w-7xl px-4 py-20 text-center">
         <h1 className="font-display text-3xl font-semibold">Category not found</h1>
@@ -57,7 +65,7 @@ export default function Shop() {
       </div>
     );
   }
-
+  if (loading) return <PageLoader />;
   const tab = (active: boolean) =>
     `whitespace-nowrap rounded-full border px-4 py-1.5 text-sm transition-colors duration-300 ${
       active
@@ -150,9 +158,11 @@ export default function Shop() {
           </div>
         ) : (
           <div className="mt-5 grid grid-cols-2 gap-x-3 gap-y-6 md:grid-cols-3 lg:grid-cols-4 lg:gap-x-5">
-            {filtered.map((p) => (
-              <ProductCard key={p._id} product={p} />
-            ))}
+            {filtered.map((p, i) => (
+  <Reveal key={p._id} delay={(i % 4) * 80}>
+    <ProductCard product={p} />
+  </Reveal>
+))}
           </div>
         )}
       </div>

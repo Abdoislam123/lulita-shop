@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { products } from "../assets/data/products";
 import ProductCard from "./ProductCard";
+import Reveal from "./Reveal";
 
 export default function BestSellers() {
   const best = products.filter((p) => p.bestSeller).slice(0, 4);
@@ -18,9 +19,11 @@ export default function BestSellers() {
       </div>
 
       <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4 lg:gap-x-6">
-        {best.map((p) => (
-          <ProductCard key={p._id} product={p} />
-        ))}
+        {best.map((p, i) => (
+  <Reveal key={p._id} delay={(i % 4) * 80}>
+    <ProductCard product={p} />
+  </Reveal>
+))}
       </div>
     </section>
   );

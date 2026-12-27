@@ -10,7 +10,7 @@ export default function Hero() {
     <section className="bg-brand">
       <div className="mx-auto grid max-w-7xl items-center md:grid-cols-2">
         {/* Image (فوق على الموبايل) */}
-        <div className="order-1 h-72 overflow-hidden sm:h-96 md:order-2 md:h-150">
+        <div className="order-1 h-72 overflow-hidden sm:h-96 md:order-2 md:h-150 fade-up">
           <img
             src={heroImage}
             alt="Lulita skin and hair care"
@@ -20,19 +20,19 @@ export default function Hero() {
 
         {/* Text */}
         <div className="order-2 px-6 py-12 md:order-1 md:px-12 md:py-0 lg:px-16">
-          <span className="inline-block rounded-full bg-white/70 px-4 py-1 text-xs font-medium uppercase tracking-widest">
+          <span className="inline-block rounded-full bg-white/70 px-4 py-1 text-xs font-medium uppercase tracking-widest 	fade-up ad-1">
             {t("hero.badge")}
           </span>
 
-          <h1 className="mt-5 font-display text-4xl font-semibold leading-tight sm:text-5xl lg:text-6xl">
+          <h1 className="mt-5 font-display text-4xl font-semibold leading-tight sm:text-5xl lg:text-6xl fade-up ad-2">
             {t("hero.title")}
           </h1>
 
-          <p className="mt-5 max-w-md text-base leading-relaxed text-gray-700">
+          <p className="mt-5 max-w-md text-base leading-relaxed text-gray-700 fade-up ad-3">
             {t("hero.text")}
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-4">
+          <div className="mt-8 flex flex-wrap items-center gap-4 fade-up ad-4">
             <Link
              to="/shop"
              className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-black px-7 py-3.5 text-sm font-medium text-white transition-colors duration-300 hover:bg-gray-800 sm:w-auto"
@@ -51,7 +51,7 @@ export default function Hero() {
             </Link>
           </div>
 
-          <ul className="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-sm text-gray-700">
+          <ul className="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-sm text-gray-700 fade-up ad-5">
             <li className="flex items-center gap-2">
               <FiTruck size={18} /> {t("hero.fast")}
             </li>
