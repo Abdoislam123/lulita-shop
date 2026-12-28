@@ -1,0 +1,64 @@
+[
+  {
+    "_id": "original-indian-108-herb-oil",
+    "name": "Original Indian 108 Herb Oil",
+    "nameAr": "زيت 108 عشبة الهندي الأصلي",
+    "category": "hair-care",
+    "section": "Hair Oils",
+    "price": 350,
+    "sizes": [
+      {
+        "label": "500ml",
+        "price": 1250,
+        "originalPrice": 1400,
+        "inStock": true
+      },
+      {
+        "label": "200ml",
+        "price": 700,
+        "originalPrice": 800,
+        "inStock": true
+      },
+      {
+        "label": "100ml",
+        "price": 350,
+        "originalPrice": 400,
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/products/image-haircare-1-1.jpeg",
+      "/products/image-haircare-1-2.jpeg"
+    ],
+    "inStock": true,
+    "bestSeller": true,
+    "description": "Discover the secret of Indian hair care with 108 Herb Oil, featuring a unique formula inspired by the secrets of Indian Ayurvedic medicine and knowledge passed down through generations.What makes the 108 Herb Oil special?- A formula rich with 108 carefully selected herbs.- Helps nourish the hair and care for the scalp.- Contributes to reducing breakage-related hair loss.- Helps improve the appearance of hair density and thickness.- Gives hair shine and softness.- Helps care for split ends.- Suitable for both men and women.",
+    "descriptionAr": "اكتشفي سر العناية الهندي بالشعر مع زيت الـ108 عشبة، بتركيبة مميزة مستوحاة من أسرار الطب الهندي الأيورفيدي، وخبرة متوارثة عبر الأجيال إيه اللي بيميز زيت الـ108 عشبة؟ - تركيبة غنية بـ108 عشبة مختارة بعناية. - يساعد على تغذية الشعر والعناية بفروة الرأس. - يساهم في تقليل التساقط الناتج عن التكسر. - يساعد على تحسين مظهر كثافة الشعر وسمكه. - يمنح الشعر لمعانًا ونعومة. - يساعد على العناية بالأطراف المتقصفة. - مناسب للرجال والنساء.."
+  },
+  {
+    "_id": "kesh-king-herbal-shampoo",
+    "name": "Kesh King Herbal Shampoo",
+    "nameAr": "شامبو كيش كينج الهندي",
+    "category": "hair-care",
+    "section": "Shampoo",
+    "price": 250,
+    "sizes": [
+      {
+        "label": "200ml",
+        "price": 250,
+        "originalPrice": 330,
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/products/image-haircare-2-1.jpeg",
+      "/products/image-haircare-2-2.jpeg",
+      "/products/image-haircare-2-3.jpeg",
+      "/products/image-haircare-2-4.jpeg"
+    ],
+    "inStock": true,
+    "bestSeller": true,
+    "description": "Features of Kish King Shampoo: 1-Repairing shampoo for dry damaged hair. 2-- Herbal formula for hair care. 3-- Helps cleanse the scalp and get rid of impurities. 4-- Helps reduce dandruff. 5-- Helps minimize breakage and split ends.",
+    "descriptionAr": "مميزات شامبو كيش كينج:* تركيبة عشبية للعناية بالشعر* يساعد على تنظيف فروة الرأس والتخلص من الشوائب* يساعد على تقليل القشرة* يساهم في تقليل التكسر والتقصف* يمنح الشعر ترطيبًا ونعومة* يساعد على تحسين مظهر الشعر ولمعانه* يساعد في الحفاظ على مظهر الشعر الصحي والحيوي"
+  }
+]

@@ -284,14 +284,14 @@ const suggestions =
       {mobileOpen && (
         <nav className="border-t border-gray-100 bg-white px-4 pb-4 md:hidden">
           <NavLink to="/" end onClick={closeMobile} className="block border-b border-gray-100 py-3">
-            Home
+             {t("nav.home")}
           </NavLink>
 
           <button
             onClick={() => setMobileShopOpen(!mobileShopOpen)}
             className="flex w-full items-center justify-between border-b border-gray-100 py-3"
           >
-            Shop
+            {t("nav.shop")}
             <FiChevronDown
               className={`transition-transform ${mobileShopOpen ? "rotate-180" : ""}`}
             />
@@ -305,7 +305,7 @@ const suggestions =
                     onClick={closeMobile}
                     className="font-semibold"
                   >
-                    {cat.name}
+                    {catName(cat)}
                   </Link>
                   <ul className="mt-2 space-y-2 ps-3">
                     {cat.sections.map((sec) => (
@@ -315,7 +315,7 @@ const suggestions =
                           onClick={closeMobile}
                           className="text-sm text-gray-600"
                         >
-                          {sec}
+                            {secName(sec)}
                         </Link>
                       </li>
                     ))}

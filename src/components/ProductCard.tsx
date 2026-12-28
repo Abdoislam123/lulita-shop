@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { FiShoppingBag, FiCheck, FiEye } from "react-icons/fi";
 import { FaHeart, FaRegHeart } from "react-icons/fa";
 import { toast } from "react-toastify";
-import type { Product } from "../assets/data/products";
+import type { Product } from "../assets/data/productUtils";
 import { useCart } from "../assets/context/CartContext";
 import { useFavorites } from "../assets/context/FavoritesContext";
 import { useLanguage } from "../assets/context/LanguageContext";
@@ -14,7 +14,7 @@ import QuickView from "./QuickView";
 export default function ProductCard({ product }: { product: Product }) {
   const { addItem } = useCart();
   const { isFavorite, toggle } = useFavorites();
-  const { t } = useLanguage();
+    const { t, lang } = useLanguage();
   const { pName, secName } = useCatalog();
   const navigate = useNavigate();
   const [quickOpen, setQuickOpen] = useState(false);
@@ -22,7 +22,7 @@ export default function ProductCard({ product }: { product: Product }) {
   const fav = isFavorite(product._id);
   const [first, second] = product.images;
   const hasSizes = !!product.sizes?.length;
-  const name = pName(product);
+  const name = lang === "ar" && product.nameAr ? product.nameAr : pName(product);
   const productUrl = "/product/" + product._id;
 
   const handleAdd = () => {
@@ -121,7 +121,7 @@ export default function ProductCard({ product }: { product: Product }) {
 
       <div className="mt-3 px-1">
         <p className="text-[11px] uppercase tracking-widest text-gray-400">
-          {secName(product.section)}
+          {secName(product.section ?? product.category)}
         </p>
         <Link
           to={productUrl}
