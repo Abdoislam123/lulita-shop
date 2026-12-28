@@ -30,7 +30,7 @@ export default function BottomNav() {
           <span className="relative">
             <FiHeart size={20} />
             {ids.length > 0 && (
-              <span className="absolute -end-2 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-black px-1 text-[10px] text-white">
+              <span className="absolute -inset-e-2 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-black px-1 text-[10px] text-white">
                 {ids.length}
               </span>
             )}
@@ -42,7 +42,7 @@ export default function BottomNav() {
           <span className="relative">
             <FiShoppingBag size={20} />
             {count > 0 && (
-              <span className="absolute -end-2 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-black px-1 text-[10px] text-white">
+              <span className="absolute -inset-e-2 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-black px-1 text-[10px] text-white">
                 {count}
               </span>
             )}

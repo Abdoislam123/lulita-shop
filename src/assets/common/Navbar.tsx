@@ -210,7 +210,7 @@ const suggestions =
 >
   <FiHeart size={20} />
   {favIds.length > 0 && (
-    <span className="absolute -end-0.5 -top-0.5 flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-black px-1 text-[11px] text-white">
+    <span className="absolute -inset-e-0.5 -top-0.5 flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-black px-1 text-[11px] text-white">
       {favIds.length}
     </span>
   )}
@@ -225,7 +225,7 @@ const suggestions =
           >
             <FiShoppingBag size={20} />
             {count > 0 && (
-              <span className="absolute -end-0.5 -top-0.5 flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-black px-1 text-[11px] text-white">
+              <span className="absolute -inset-e-0.5 -top-0.5 flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-black px-1 text-[11px] text-white">
                 {count}
               </span>
             )}

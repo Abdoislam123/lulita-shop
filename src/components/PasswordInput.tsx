@@ -36,7 +36,7 @@ export default function PasswordInput({
         type="button"
         onClick={() => setShow(!show)}
         aria-label={show ? t("pw.hide") : t("pw.show")}
-        className="absolute end-1.5 top-1/2 -translate-y-1/2 rounded-full p-2.5 text-gray-500 transition-colors duration-300 hover:text-black"
+        className="absolute inset-e-1.5 top-1/2 -translate-y-1/2 rounded-full p-2.5 text-gray-500 transition-colors duration-300 hover:text-black"
       >
         {show ? <FiEyeOff size={18} /> : <FiEye size={18} />}
       </button>

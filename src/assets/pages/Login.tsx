@@ -50,8 +50,8 @@ export default function Login() {
           </h2>
           <p className="mt-3 max-w-sm text-gray-700">{t("login.panelText")}</p>
         </div>
-        <div className="absolute -bottom-20 -end-20 h-72 w-72 rounded-full bg-white/40" />
-        <div className="absolute -end-6 top-24 h-28 w-28 rounded-full bg-white/30" />
+        <div className="absolute -bottom-20 -inset-e-20 h-72 w-72 rounded-full bg-white/40" />
+        <div className="absolute -inset-e-6 top-24 h-28 w-28 rounded-full bg-white/30" />
       </div>
 
       {/* Form */}

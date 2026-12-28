@@ -52,7 +52,7 @@ export default function ProductCard({ product }: { product: Product }) {
 
   return (
     <div className="group">
-      <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-gray-100">
+      <div className="relative aspect-4/5 overflow-hidden rounded-2xl bg-gray-100">
         <Link to={productUrl} className="block h-full w-full">
           <img src={first} alt={name} loading="lazy" className={imgClass} />
           {second && (
@@ -63,7 +63,7 @@ export default function ProductCard({ product }: { product: Product }) {
               className="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100"
             />
           )}
-        </Link> <div className="pointer-events-none absolute start-3 top-3 flex flex-col items-start gap-1.5">
+        </Link> <div className="pointer-events-none absolute inset-s-3 top-3 flex flex-col items-start gap-1.5">
           {!product.inStock && (
             <span className="rounded-full bg-black px-3 py-1 text-[11px] font-medium text-white">
               {t("card.soldOut")}
@@ -80,7 +80,7 @@ export default function ProductCard({ product }: { product: Product }) {
           onClick={() => toggle(product._id)}
           aria-label={fav ? t("card.removeFav") : t("card.addFav")}
           aria-pressed={fav}
-          className="absolute end-3 top-3 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 shadow-sm transition-transform duration-300 hover:scale-110"
+          className="absolute inset-e-3 top-3 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 shadow-sm transition-transform duration-300 hover:scale-110"
         >
           {fav ? <FaHeart size={16} className="text-pink-500" /> : <FaRegHeart size={16} />}
         </button>
@@ -88,7 +88,7 @@ export default function ProductCard({ product }: { product: Product }) {
         <button
           onClick={() => setQuickOpen(true)}
           aria-label={t("card.quickView")}
-          className="absolute end-3 top-16 hidden h-10 w-10 items-center justify-center rounded-full bg-white/90 opacity-0 shadow-sm transition-all duration-300 hover:scale-110 group-hover:opacity-100 md:flex"
+          className="absolute inset-e-3 top-16 hidden h-10 w-10 items-center justify-center rounded-full bg-white/90 opacity-0 shadow-sm transition-all duration-300 hover:scale-110 group-hover:opacity-100 md:flex"
         >
           <FiEye size={16} />
         </button>
@@ -113,7 +113,7 @@ export default function ProductCard({ product }: { product: Product }) {
           disabled={!product.inStock}
           onClick={handleAdd}
           aria-label={addLabel}
-          className="absolute bottom-3 end-3 flex h-10 w-10 items-center justify-center rounded-full bg-white shadow-sm transition-colors duration-300 hover:bg-brand disabled:hidden md:hidden"
+          className="absolute bottom-3 inset-e-3 flex h-10 w-10 items-center justify-center rounded-full bg-white shadow-sm transition-colors duration-300 hover:bg-brand disabled:hidden md:hidden"
         >
           <FiShoppingBag size={16} />
         </button>

@@ -28,7 +28,7 @@ export default function About() {
       {/* Story */}
       <section className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-12 md:grid-cols-2 md:gap-16 md:px-8 md:py-20">
         <div className="relative">
-          <div className="aspect-[4/5] overflow-hidden rounded-3xl bg-gray-100">
+          <div className="aspect-4/5 overflow-hidden rounded-3xl bg-gray-100">
             <img
               src="https://picsum.photos/seed/about-story/800/1000"
               alt={t("about.imgAlt")}
@@ -36,7 +36,7 @@ export default function About() {
               className="h-full w-full object-cover"
             />
           </div>
-          <div className="absolute -bottom-4 -end-4 -z-10 hidden h-full w-full rounded-3xl bg-brand md:block" />
+          <div className="absolute -bottom-4 -inset-e-4 -z-10 hidden h-full w-full rounded-3xl bg-brand md:block" />
         </div>
 
         <div>
