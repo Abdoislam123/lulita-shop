@@ -16,10 +16,12 @@ import Login from './assets/pages/Login';
 import Register from './assets/pages/Register';
 import SplashScreen from "./components/SplashScreen";
 import Favorites from "./assets/pages/Favorites";
-import { ToastProvider } from "./assets/context/ToastContext";
 import NotFound from "./assets/pages/NotFound";
 import { ThemeProvider } from "./assets/context/ThemeContext";
 import { LanguageProvider } from "./assets/context/LanguageContext";
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+
 export default function App() {
   const router = createBrowserRouter([
   {
@@ -47,14 +49,21 @@ export default function App() {
   return (
      <LanguageProvider>
     <ThemeProvider>
-    <ToastProvider>
+    <ToastContainer
+  position="top-right"
+  autoClose={2500}
+  hideProgressBar
+  closeButton={false}
+  toastClassName="lulita-toast"
+  pauseOnHover={false}
+  limit={3}
+/>
     <CartProvider>
       <FavoritesProvider>
         <SplashScreen />
         <RouterProvider router={router} />
       </FavoritesProvider>
     </CartProvider>
-    </ToastProvider>
     </ThemeProvider>
     </LanguageProvider>
   );

@@ -8,6 +8,7 @@ import {
   type ReactNode,
 } from "react";
 import { dictionaries, type Lang, type TranslationKey } from "../data/translations";
+import type { Localized } from "../data/translations";
 
 const KEY = "lulita-lang";
 
@@ -41,7 +42,7 @@ const LanguageContext = createContext<LanguageContextType | null>(null);
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>(getInitialLang);
   const dir: "ltr" | "rtl" = lang === "ar" ? "rtl" : "ltr";
-
+  const tr = (v: Localized) => v[lang];
   // يحدّث اتجاه الصفحة ولغتها
   useEffect(() => {
     document.documentElement.lang = lang;

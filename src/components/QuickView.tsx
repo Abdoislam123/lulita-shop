@@ -4,6 +4,8 @@ import { Link } from "react-router-dom";
 import { FiX, FiShoppingBag, FiArrowRight } from "react-icons/fi";
 import type { Product } from "../assets/data/products";
 import { useCart } from "../assets/context/CartContext";
+import { useLanguage } from "../assets/context/LanguageContext";
+import { useCatalog } from "../assets/context/useCatalog";
 import Stars from "./Stars";
 import SizeSelector from "./SizeSelector";
 
@@ -11,6 +13,8 @@ type Props = { product: Product; onClose: () => void };
 
 export default function QuickView({ product, onClose }: Props) {
   const { addItem } = useCart();
+  const { t } = useLanguage();
+  const { pName, secName } = useCatalog();
   const [sizeIdx, setSizeIdx] = useState(0);
 
   const size = product.sizes?.[sizeIdx];
@@ -39,38 +43,33 @@ export default function QuickView({ product, onClose }: Props) {
     });
     onClose();
   };
-
   return createPortal(
     <div
       className="fixed inset-0 z-80 flex items-center justify-center p-4"
       role="dialog"
       aria-modal="true"
-      aria-label={product.name}
+      aria-label={pName(product)}
     >
       <div onClick={onClose} className="absolute inset-0 bg-[#000000]/40" />
 
       <div className="modal-in relative grid max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-3xl bg-white md:grid-cols-2">
         <button
           onClick={onClose}
-          aria-label="Close"
+          aria-label={t("qv.close")}
           className="absolute right-3 top-3 z-10 rounded-full bg-white/90 p-2 shadow-sm transition-colors duration-300 hover:bg-brand"
         >
           <FiX size={18} />
         </button>
 
         <div className="aspect-4/5 bg-gray-100 md:aspect-auto md:min-h-105">
-          <img
-            src={product.images[0]}
-            alt={product.name}
-            className="h-full w-full object-cover"
-          />
+          <img src={product.images[0]} alt={pName(product)} className="h-full w-full object-cover" />
         </div>
 
         <div className="flex flex-col p-6 md:p-8">
           <p className="text-xs uppercase tracking-widest text-gray-400">
-            {product.section}
+            {secName(product.section)}
           </p>
-          <h2 className="mt-1 font-display text-2xl font-semibold">{product.name}</h2>
+          <h2 className="mt-1 font-display text-2xl font-semibold">{pName(product)}</h2>
 
           {product.rating && (
             <div className="mt-2 flex items-center gap-2">
@@ -79,10 +78,10 @@ export default function QuickView({ product, onClose }: Props) {
             </div>
           )}
 
-          <p className="mt-3 text-xl font-semibold">{price} EGP</p>
+          <p className="mt-3 text-xl font-semibold">{price} {t("currency")}</p>
 
           <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-gray-600">
-            {product.description ?? "Product description coming soon."}
+            {product.description ?? t("product.descriptionSoon")}
           </p>
 
           {product.sizes && (
@@ -97,7 +96,7 @@ export default function QuickView({ product, onClose }: Props) {
             className="mt-6 flex items-center justify-center gap-2 rounded-full bg-black py-3 text-sm font-medium text-white transition-colors duration-300 hover:bg-gray-800 disabled:cursor-not-allowed disabled:bg-gray-200 disabled:text-gray-400"
           >
             <FiShoppingBag size={16} />
-            {product.inStock ? "Add to cart" : "Sold out"}
+            {product.inStock ? t("product.addToCart") : t("card.soldOut")}
           </button>
 
           <Link
@@ -105,7 +104,7 @@ export default function QuickView({ product, onClose }: Props) {
             onClick={onClose}
             className="group mt-4 inline-flex items-center justify-center gap-2 text-sm font-medium underline underline-offset-4"
           >
-            View full details
+            {t("qv.details")}
             <FiArrowRight
               size={15}
               className="transition-transform duration-300 group-hover:translate-x-1"

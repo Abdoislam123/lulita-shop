@@ -1,5 +1,7 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
-import { useToast } from "./ToastContext";
+import { toast } from "react-toastify";
+import { useLanguage } from "./LanguageContext";
+
 type FavoritesContextType = {
   ids: string[];
   isFavorite: (id: string) => boolean;
@@ -10,6 +12,8 @@ const FavoritesContext = createContext<FavoritesContextType | null>(null);
 const KEY = "lulita-favorites";
 
 export function FavoritesProvider({ children }: { children: ReactNode }) {
+  const { t } = useLanguage();
+
   const [ids, setIds] = useState<string[]>(() => {
     try {
       return JSON.parse(localStorage.getItem(KEY) ?? "[]");
@@ -25,14 +29,12 @@ export function FavoritesProvider({ children }: { children: ReactNode }) {
       /* ignore */
     }
   }, [ids]);
-  
-const { showToast } = useToast();
 
-const toggle = (id: string) => {
-  const adding = !ids.includes(id);
-  setIds((prev) => (adding ? [...prev, id] : prev.filter((x) => x !== id)));
-  showToast(adding ? "Added to favorites" : "Removed from favorites");
-};
+  const toggle = (id: string) => {
+    const adding = !ids.includes(id);
+    setIds((prev) => (adding ? [...prev, id] : prev.filter((x) => x !== id)));
+    toast.success(t(adding ? "toast.fav" : "toast.unfav"));
+  };
 
   return (
     <FavoritesContext.Provider

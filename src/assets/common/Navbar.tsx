@@ -183,7 +183,7 @@ const suggestions =
             {t("nav.about")}
           </NavLink>
           <NavLink to="/contact" className={linkClass}>
-            Contact
+            {t("nav.contact")}
           </NavLink>
         </nav>
 

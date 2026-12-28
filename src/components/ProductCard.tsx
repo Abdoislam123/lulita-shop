@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { FiShoppingBag, FiCheck, FiEye } from "react-icons/fi";
 import { FaHeart, FaRegHeart } from "react-icons/fa";
+import { toast } from "react-toastify";
 import type { Product } from "../assets/data/products";
 import { useCart } from "../assets/context/CartContext";
 import { useFavorites } from "../assets/context/FavoritesContext";
@@ -22,19 +23,21 @@ export default function ProductCard({ product }: { product: Product }) {
   const [first, second] = product.images;
   const hasSizes = !!product.sizes?.length;
   const name = pName(product);
+  const productUrl = "/product/" + product._id;
 
   const handleAdd = () => {
     if (hasSizes) {
-      navigate(`/product/${product._id}`);
+      navigate(productUrl);
       return;
     }
     addItem({
       id: product._id,
       productId: product._id,
-      name: product.name, // بنحفظ الاسم الإنجليزي، والعرض بيترجم من الملف
+      name: product.name,
       price: product.price,
       image: first,
     });
+    toast.success(t("toast.added"));
   };
 
   const addLabel = !product.inStock
@@ -43,18 +46,15 @@ export default function ProductCard({ product }: { product: Product }) {
     ? t("card.selectSize")
     : t("card.add");
 
+  const imgClass =
+    "absolute inset-0 h-full w-full object-cover transition-all duration-500 " +
+    (second ? "group-hover:opacity-0" : "group-hover:scale-105");
+
   return (
     <div className="group">
       <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-gray-100">
-        <Link to={`/product/${product._id}`} className="block h-full w-full">
-          <img
-            src={first}
-            alt={name}
-            loading="lazy"
-            className={`absolute inset-0 h-full w-full object-cover transition-all duration-500 ${
-              second ? "group-hover:opacity-0" : "group-hover:scale-105"
-            }`}
-          />
+        <Link to={productUrl} className="block h-full w-full">
+          <img src={first} alt={name} loading="lazy" className={imgClass} />
           {second && (
             <img
               src={second}
@@ -63,10 +63,7 @@ export default function ProductCard({ product }: { product: Product }) {
               className="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100"
             />
           )}
-        </Link>
-
-        {/* Badges */}
-        <div className="pointer-events-none absolute start-3 top-3 flex flex-col items-start gap-1.5">
+        </Link> <div className="pointer-events-none absolute start-3 top-3 flex flex-col items-start gap-1.5">
           {!product.inStock && (
             <span className="rounded-full bg-black px-3 py-1 text-[11px] font-medium text-white">
               {t("card.soldOut")}
@@ -79,7 +76,6 @@ export default function ProductCard({ product }: { product: Product }) {
           )}
         </div>
 
-        {/* Favorite */}
         <button
           onClick={() => toggle(product._id)}
           aria-label={fav ? t("card.removeFav") : t("card.addFav")}
@@ -89,7 +85,6 @@ export default function ProductCard({ product }: { product: Product }) {
           {fav ? <FaHeart size={16} className="text-pink-500" /> : <FaRegHeart size={16} />}
         </button>
 
-        {/* Quick view (كمبيوتر) */}
         <button
           onClick={() => setQuickOpen(true)}
           aria-label={t("card.quickView")}
@@ -98,7 +93,6 @@ export default function ProductCard({ product }: { product: Product }) {
           <FiEye size={16} />
         </button>
 
-        {/* Hover panel (كمبيوتر) */}
         <div className="absolute inset-x-3 bottom-3 hidden translate-y-[130%] flex-col gap-2 transition-transform duration-300 ease-out group-hover:translate-y-0 md:flex">
           {product.original && (
             <span className="inline-flex items-center gap-1.5 self-start rounded-full bg-white/90 px-3 py-1 text-[11px] font-medium">
@@ -115,7 +109,6 @@ export default function ProductCard({ product }: { product: Product }) {
           </button>
         </div>
 
-        {/* Quick add (موبايل) */}
         <button
           disabled={!product.inStock}
           onClick={handleAdd}
@@ -126,13 +119,12 @@ export default function ProductCard({ product }: { product: Product }) {
         </button>
       </div>
 
-      {/* Info */}
       <div className="mt-3 px-1">
         <p className="text-[11px] uppercase tracking-widest text-gray-400">
           {secName(product.section)}
         </p>
         <Link
-          to={`/product/${product._id}`}
+          to={productUrl}
           className="mt-0.5 block text-sm font-medium transition-colors duration-300 hover:text-gray-600"
         >
           {name}

@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { FiTag, FiX } from "react-icons/fi";
+import { toast } from "react-toastify";
 import { useCart } from "../assets/context/CartContext";
-import { useToast } from "../assets/context/ToastContext";
+import { useLanguage } from "../assets/context/LanguageContext";
 
 export default function CouponBox() {
   const { coupon, discount, applyCoupon, removeCoupon } = useCart();
-  const { showToast } = useToast();
+  const { t } = useLanguage();
   const [code, setCode] = useState("");
   const [error, setError] = useState("");
 
@@ -16,7 +17,7 @@ export default function CouponBox() {
     if (res.ok) {
       setCode("");
       setError("");
-      showToast("Coupon applied");
+      toast.success(t("toast.coupon"));
     } else {
       setError(res.message);
     }
@@ -29,10 +30,10 @@ export default function CouponBox() {
           <FiTag size={15} />
           <strong>{coupon.code}</strong>
           <span className="text-gray-500">
-            {discount > 0 ? `(-${discount} EGP)` : "(minimum order not met)"}
+            {discount > 0 ? `-${discount} ${t("currency")}` : t("cp.minOrder")}
           </span>
         </span>
-        <button onClick={removeCoupon} aria-label="Remove coupon">
+        <button onClick={removeCoupon} aria-label={t("cp.remove")}>
           <FiX size={16} />
         </button>
       </div>
@@ -48,11 +49,11 @@ export default function CouponBox() {
             setCode(e.target.value);
             setError("");
           }}
-          placeholder="Coupon code"
+          placeholder={t("cp.placeholder")}
           className="min-w-0 flex-1 rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-sm uppercase outline-none transition-colors duration-300 placeholder:normal-case focus:border-black"
         />
         <button className="rounded-xl bg-black px-5 text-sm font-medium text-white transition-colors duration-300 hover:bg-gray-800">
-          Apply
+          {t("cp.apply")}
         </button>
       </div>
       {error && <p className="mt-1 text-xs text-red-500">{error}</p>}

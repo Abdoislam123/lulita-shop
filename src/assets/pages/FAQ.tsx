@@ -2,45 +2,27 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { FiChevronDown } from "react-icons/fi";
 import PageHeader from "../../components/PageHeader";
-
+import { useLanguage } from "../context/LanguageContext";
 // أسئلة مؤقتة: بدّلها بأسئلة وإجابات العميل الحقيقية
 const faqs = [
-  {
-    q: "Are your products original?",
-    a: "Yes. All our products are original and carefully selected. Replace this answer with your real sourcing information.",
-  },
-  {
-    q: "How long does delivery take?",
-    a: "Delivery usually takes 2 to 5 working days depending on your governorate.",
-  },
-  {
-    q: "What payment methods do you accept?",
-    a: "We currently accept cash on delivery. Online payment options will be added soon.",
-  },
-  {
-    q: "Can I return or exchange a product?",
-    a: "Yes, within the return period if the product is unused and in its original packaging. See our Shipping & returns page for details.",
-  },
-  {
-    q: "How do I know which product suits my skin or hair?",
-    a: "Each product page lists its ingredients and how to use it. You can also contact us and we will gladly help you choose.",
-  },
-  {
-    q: "How can I track my order?",
-    a: "After you place your order, we will contact you to confirm it and keep you updated on delivery.",
-  },
-];
+  { q: "faq.q1", a: "faq.a1" },
+  { q: "faq.q2", a: "faq.a2" },
+  { q: "faq.q3", a: "faq.a3" },
+  { q: "faq.q4", a: "faq.a4" },
+  { q: "faq.q5", a: "faq.a5" },
+  { q: "faq.q6", a: "faq.a6" },
+] as const;
 
 export default function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
-
+  const { t } = useLanguage();
   return (
     <div>
       <PageHeader
-        label="FAQ"
-        title="Frequently asked questions"
-        text="Quick answers to the things we get asked the most."
-      />
+  label={t("faq.label")}
+  title={t("faq.title")}
+  text={t("faq.text")}
+/>
 
       <section className="mx-auto max-w-3xl px-4 py-12 md:py-16">
         <ul className="space-y-3">
@@ -58,7 +40,7 @@ export default function FAQ() {
                   aria-expanded={open}
                   className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left"
                 >
-                  <span className="text-sm font-medium md:text-base">{item.q}</span>
+                  <span className="text-sm font-medium md:text-base">{t(item.q)}</span>
                   <FiChevronDown
                     size={18}
                     className={`shrink-0 transition-transform duration-300 ${
@@ -74,7 +56,7 @@ export default function FAQ() {
                 >
                   <div className="overflow-hidden">
                     <p className="px-5 pb-5 text-sm leading-relaxed text-gray-600">
-                      {item.a}
+                      {t(item.a)}
                     </p>
                   </div>
                 </div>
@@ -85,16 +67,16 @@ export default function FAQ() {
 
         <div className="mt-10 rounded-3xl bg-gray-50 p-8 text-center">
           <h2 className="font-display text-2xl font-semibold">
-            Still have questions?
+            {t("faq.stillTitle")}
           </h2>
           <p className="mt-2 text-sm text-gray-600">
-            We are happy to help. Send us a message anytime.
+            {t("faq.stillText")}
           </p>
           <Link
             to="/contact"
             className="mt-5 inline-block rounded-full bg-black px-7 py-3 text-sm font-medium text-white transition-colors duration-300 hover:bg-gray-800"
           >
-            Contact us
+            {t("faq.contactBtn")}
           </Link>
         </div>
       </section>
